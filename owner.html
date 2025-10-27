@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Secret Player — Fixed</title>
+  <style>
+    :root {--neon1:#8a2be2;--neon2:#00d4ff;}
+    * {box-sizing:border-box;font-family:Inter,system-ui,Arial;}
+    body {margin:0;background:linear-gradient(180deg,#030310 0%,#071022 50%);color:#e6e6ff;min-height:100vh;}
+    .wrap {max-width:1100px;margin:40px auto;padding:20px;}
+    .panel {background:linear-gradient(90deg,rgba(138,43,226,.06),rgba(0,212,255,.03));border:1px solid rgba(138,43,226,.12);border-radius:12px;padding:18px;box-shadow:0 0 25px rgba(0,0,0,.6);}
+    .key {width:70%;padding:10px;border:1px dashed rgba(138,43,226,.25);border-radius:8px;background:transparent;color:#eaf;}
+    .btn {padding:10px 14px;margin-left:10px;border:none;border-radius:8px;background:linear-gradient(90deg,var(--neon2),var(--neon1));color:#000;font-weight:600;cursor:pointer;}
+    .grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+    .card {display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:rgba(255,255,255,.05);cursor:pointer;}
+    .play {border:1px solid var(--neon2);background:transparent;color:var(--neon2);border-radius:8px;padding:6px 10px;}
+    video {width:100%;max-height:70vh;background:#000;}
+    #modal {position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.8);}
+    #modal.open {display:grid;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>THE SECRET — Cyber Crime Vault</h1>
+    <div class="panel">
+      <input id="keyInput" class="key" placeholder="Masukkan key (the-secret)" />
+      <button id="unlockBtn" class="btn">Unlock</button>
+      <div id="grid" class="grid" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div style="width:90%;max-width:900px;position:relative;">
+      <button id="closeBtn" style="position:absolute;right:10px;top:10px;">✕</button>
+      <video id="videoEl" controls></video>
+    </div>
+  </div>
+
+  <script>
+    const SECRET = "040810";
+    const videos = [
+      {title:"cara Buat database SC bot telegram", url:"https://cdn.videy.co/zr7nTk7N1.mp4"},
+      {title:"Packet Injection Demo", url:"https://cdn.videy.co/kM8GLnMk1.mp4"},
+      {title:"SQL Mapper Auto Export", url:"https://cdn.videy.co/zX4C6arI1.mp4"},
+      {title:"Bot Controller Setup", url:"https://cdn.videy.co/kF1zHRlY1.mp4"},
+      {title:"Credential Dump Log", url:"https://cdn.videy.co/zU32xbHq2.mp4"},
+      {title:"Recon Scan Overview", url:"https://cdn.videy.co/YTY2dnnI1.mp4"},
+      {title:"SSH Key Extractor", url:"https://cdn.videy.co/mLZQtgdT1.mp4"},
+      {title:"Remote Access Config", url:"https://cdn.videy.co/zJ3NuSPL1.mp4"},
+      {title:"Payload Delivery", url:"https://cdn.videy.co/kEiGX4PQ1.mp4"},
+      {title:"Backup Dump Restore", url:"https://cdn.videy.co/HVF2iGRj1.mp4"},
+      {title:"Darknet Relay Guide", url:"https://cdn.videy.co/6LWbNX8z1.mp4"},
+      {title:"Encrypted Tunnel", url:"https://cdn.videy.co/MfexOmXN1.mp4"},
+      {title:"Botnet Panel Access", url:"https://cdn.videy.co/aPCEKyZE1.mp4"},
+      {title:"Persistence Method", url:"https://cdn.videy.co/gUc2D6sV1.mp4"},
+      {title:"Final Trace Cleaner", url:"https://cdn.videy.co/UBX0ULqN1.mp4"}
+    ];
+
+    const grid = document.getElementById("grid");
+    const keyInput = document.getElementById("keyInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const modal = document.getElementById("modal");
+    const videoEl = document.getElementById("videoEl");
+    const closeBtn = document.getElementById("closeBtn");
+
+    unlockBtn.onclick = () => {
+      if (keyInput.value.trim() !== SECRET) return alert("Key salah!");
+      grid.style.display = "grid";
+      grid.innerHTML = videos.map((v,i)=>`
+        <div class='card'>
+          <span>${i+1}. ${v.title}</span>
+          <button class='play' onclick='openVideo(${i})'>Putar</button>
+        </div>`).join('');
+    };
+
+    window.openVideo = (i)=>{
+      videoEl.src = videos[i].url;
+      modal.classList.add("open");
+      videoEl.play();
+    };
+    closeBtn.onclick = ()=>{ modal.classList.remove("open"); videoEl.pause(); };
+    modal.onclick = (e)=>{ if(e.target===modal) {modal.classList.remove('open'); videoEl.pause();} };
+  </script>
+</body>
+</html>
